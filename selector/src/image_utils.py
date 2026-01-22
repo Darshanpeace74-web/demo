@@ -65,9 +65,9 @@ def apply_letterbox(image: np.ndarray, target_width: int = 840, target_height: i
     # Use INTER_LANCZOS4 for highest quality scaling
     final = cv2.resize(canvas, (target_width, target_height), interpolation=cv2.INTER_LANCZOS4)
     
-    # Step 4: Apply stronger sharpening to counteract resize blur
+    # Step 4: Apply balanced sharpening to maintain original quality
     # Unsharp mask: sharpen = original + (original - blurred) * amount
     blur = cv2.GaussianBlur(final, (0, 0), 1.5)
-    sharpened = cv2.addWeighted(final, 2.2, blur, -1.2, 0)
+    sharpened = cv2.addWeighted(final, 2.0, blur, -1.0, 0)
     
     return sharpened

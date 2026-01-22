@@ -151,27 +151,28 @@ def get_elite_config() -> RollerCoasterConfig:
 
 def get_moderate_config() -> RollerCoasterConfig:
     """
-    Strict Mode (840x480 FWVGA+):
-    - Eye > 0.60 (Zero Tolerance for blinks)
-    - Sharpness > 40.0 (Clear focus)
-    - Size > 5% (Significant subject)
+    Ultra-Relaxed Mode (840x480 FWVGA+):
+    - Eye > 0.0 (Accept all)
+    - Sharpness > 0.0 (Accept all)
+    - Size > 0.1% (Accept tiny faces)
+    - Output: Top 5 per person by score
     """
     return RollerCoasterConfig(
-        # Strict Biometric Gates
-        min_eye_openness=0.60, 
-        min_face_size_ratio=0.05,
-        max_yaw_threshold=30.0,
-        max_pitch_threshold=30.0,
-        min_face_sharpness=40.0,
+        # Ultra-Relaxed Biometric Gates (accept all faces)
+        min_eye_openness=0.0, 
+        min_face_size_ratio=0.001,
+        max_yaw_threshold=90.0,
+        max_pitch_threshold=90.0,
+        min_face_sharpness=0.0,
         strict_focus_mode=False, 
         
         # Advanced Logic
-        enable_motion_shock_filter=True,
+        enable_motion_shock_filter=False,
         enable_emotion_peak_boost=True,
-        enforce_visual_diversity=True,
+        enforce_visual_diversity=False,
         
         # Output Policy
         output_limit_per_person=5, 
-        min_final_score=0.50,      
+        min_final_score=0.0,      
         separate_rejections=True
     )
